@@ -87,6 +87,8 @@ class AppStrings {
   String get fonteMenor => _s('Menor', 'Smaller', 'Menor');
   String get fonteNormal => _s('Normal', 'Normal', 'Normal');
   String get fonteMaior => _s('Maior', 'Larger', 'Mayor');
+  String get mostrarPrecos =>
+      _s('Mostrar preços', 'Show prices', 'Mostrar precios');
 
   // ---------- tela Minha lista ----------
   String get minhaLista => _s('Minha lista', 'My list', 'Mi lista');

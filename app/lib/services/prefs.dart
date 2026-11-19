@@ -267,6 +267,34 @@ class TemaNotifier extends Notifier<Tema> {
 
 final temaProvider = NotifierProvider<TemaNotifier, Tema>(TemaNotifier.new);
 
+/// Mostrar preços na tela de lista (ligado por padrão). Desligado = o slot de
+/// preço mostra o nome do mercado mais barato (com a bolinha), sem aviso de
+/// "preço desatualizado" e sem a faixa de economia/total. Guardado no aparelho.
+class MostrarPrecosNotifier extends Notifier<bool> {
+  static const _key = 'mostrarPrecos';
+
+  @override
+  bool build() {
+    _restaurar();
+    return true;
+  }
+
+  Future<void> _restaurar() async {
+    final p = await SharedPreferences.getInstance();
+    final v = p.getBool(_key);
+    if (v != null) state = v;
+  }
+
+  Future<void> definir(bool v) async {
+    state = v;
+    final p = await SharedPreferences.getInstance();
+    await p.setBool(_key, v);
+  }
+}
+
+final mostrarPrecosProvider =
+    NotifierProvider<MostrarPrecosNotifier, bool>(MostrarPrecosNotifier.new);
+
 /// Nota rápida / recado do usuário: texto livre (fora das listas) + modo
 /// "to do" (uma caixinha de seleção única que pode ser marcada/desmarcada,
 /// igual aos itens da lista). Guardada no aparelho.

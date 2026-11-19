@@ -314,6 +314,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
         builder: (context, setSB) => SafeArea(
           child: Consumer(builder: (context, ref2, child) {
             final t = ref2.watch(stringsProvider);
+            final mostrarPrecos = ref2.watch(mostrarPrecosProvider);
             final auth = ref2.watch(authStateProvider).asData?.value;
             final backup = ref2.read(backupServiceProvider);
             return SingleChildScrollView(
@@ -397,7 +398,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
                       padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
                       child: Row(
                         children: [
-                          Expanded(child: _tituloConfigInline(t.tamanhoDaFonte, sub: t.valeAppInteiro)),
+                          Expanded(child: _tituloConfigInline(t.tamanhoDaFonte)),
                           Icon(fonteExpandido ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded, color: AppColors.dim, size: 24),
                         ],
                       ),
@@ -421,6 +422,24 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
                         ],
                       ),
                     ),
+                  const SizedBox(height: 8),
+                  InkWell(
+                    onTap: () => ref2.read(mostrarPrecosProvider.notifier).definir(!mostrarPrecos),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
+                      child: Row(
+                        children: [
+                          Expanded(child: _tituloConfigInline(t.mostrarPrecos)),
+                          Switch(
+                            value: mostrarPrecos,
+                            activeThumbColor: AppColors.green,
+                            onChanged: (v) => ref2.read(mostrarPrecosProvider.notifier).definir(v),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 14),
                   InkWell(
                     onTap: () => setSB(() => backupExpandido = !backupExpandido),
@@ -429,7 +448,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
                       padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
                       child: Row(
                         children: [
-                          Expanded(child: _tituloConfigInline(t.backup, sub: t.backupDescricao)),
+                          Expanded(child: _tituloConfigInline(t.backup)),
                           Icon(backupExpandido ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                               color: AppColors.dim, size: 24),
                         ],
@@ -739,6 +758,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     }
     final percent = baseSegundo > 0 ? economia / baseSegundo * 100 : 0.0;
     final t = ref.watch(stringsProvider);
+    final mostrarPrecos = ref.watch(mostrarPrecosProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -786,20 +806,22 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
               children: [
                 _barraFiltro(mercados, filtro, itens, produtosPorId),
                 const SizedBox(height: 12),
-                _cardEconomia(economia, percent, estimadoVis, itensVisiveis.length),
-                const SizedBox(height: 12),
+                if (mostrarPrecos) ...[
+                  _cardEconomia(economia, percent, estimadoVis, itensVisiveis.length),
+                  const SizedBox(height: 12),
+                ],
                 _campoBusca(produtos, idsNaLista),
                 const SizedBox(height: 8),
                 if (_busca.isNotEmpty)
-                  ..._resultadosBusca(produtos, idsNaLista, mercados)
+                  ..._resultadosBusca(produtos, idsNaLista, mercados, mostrarPrecos)
                 else if (itens.isEmpty)
                   _vazio()
                 else if (itensVisiveis.isEmpty)
                   _filtroVazio(mercadosPorId[filtro]?.nome)
                 else ...[
                   ..._itensOrdenados(itensVisiveis, produtosPorId,
-                      mercadosPorId, mercados, ordemCategorias, atual!),
-                  _botoesControle(itensVisiveis, produtosPorId, mercadosPorId),
+                      mercadosPorId, mercados, ordemCategorias, atual!, mostrarPrecos),
+                  _botoesControle(itensVisiveis, produtosPorId, mercadosPorId, mostrarPrecos),
                 ],
               ],
             ),
@@ -1092,7 +1114,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
   }
 
   List<Widget> _resultadosBusca(
-      List<Produto> produtos, Set<String> idsNaLista, List<Mercado> mercados) {
+      List<Produto> produtos, Set<String> idsNaLista, List<Mercado> mercados, bool mostrarPrecos) {
     final q = _busca.trim();
     final qNorm = normalizarBusca(q);
     final matches = produtos
@@ -1102,7 +1124,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     final exato = produtos.any((p) => normalizarBusca(p.nomeLower) == qNorm);
 
     return [
-      for (final p in matches) _linhaBusca(p, idsNaLista.contains(p.id), mercados),
+      for (final p in matches) _linhaBusca(p, idsNaLista.contains(p.id), mercados, mostrarPrecos),
       // Item novo (não existe ainda): duas ações + já num mercado.
       if (q.isNotEmpty && !exato) ...[
         // 1) adiciona rápido à lista (item solto, aparece em "Todos")
@@ -1195,7 +1217,19 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     );
   }
 
-  Widget _linhaBusca(Produto p, bool naLista, List<Mercado> mercados) {
+  /// Nome do mercado mais barato para a busca (modo sem preços). Dedicado =
+  /// mercado fixo; comparável = mercado do menor preço. Vazio se não houver.
+  String _nomeMercadoBusca(Produto p, List<Mercado> mercados) {
+    final porId = {for (final m in mercados) m.id: m};
+    if (p.dedicado) {
+      final id = p.mercadoFixo;
+      return id == null ? '' : (porId[id]?.nome ?? '');
+    }
+    final id = p.mercadoMaisBarato;
+    return id == null ? '' : (porId[id]?.nome ?? '');
+  }
+
+  Widget _linhaBusca(Produto p, bool naLista, List<Mercado> mercados, bool mostrarPrecos) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -1235,12 +1269,20 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
                 if (naLista)
                   Text(_t.jaEstaNaListaCurto,
                       style: TextStyle(color: AppColors.dim2, fontSize: 11.5))
-                else if (p.menorPreco != null)
+                else if (mostrarPrecos && p.menorPreco != null)
                   Text(reais(p.menorPreco!),
                       style: TextStyle(
                           color: AppColors.green,
                           fontSize: 14,
-                          fontWeight: FontWeight.w600)),
+                          fontWeight: FontWeight.w600))
+                else if (!mostrarPrecos && _nomeMercadoBusca(p, mercados).isNotEmpty)
+                  Text(_nomeMercadoBusca(p, mercados),
+                      textAlign: TextAlign.right,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          color: AppColors.text,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500)),
                 if (!naLista && mercados.isNotEmpty) ...[
                   const SizedBox(width: 8),
                   InkWell(
@@ -1333,18 +1375,19 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     List<Mercado> mercados,
     List<Categoria> ordemCategorias,
     Lista atual,
+    bool mostrarPrecos,
   ) {
     final ordem = ref.watch(ordemListaProvider);
     if (ordem == OrdemLista.setor) {
       return _itensPorSetor(itens, produtosPorId, mercadosPorId, mercados,
-          ordemCategorias, atual);
+          ordemCategorias, atual, mostrarPrecos);
     }
     final ordenados = List.of(itens)
       ..sort(_comparadorOrdem(ordem, produtosPorId));
     return [
       for (final it in ordenados)
         _itemRow(
-            it, produtosPorId[it.produtoId], mercadosPorId, mercados, atual),
+            it, produtosPorId[it.produtoId], mercadosPorId, mercados, atual, mostrarPrecos),
     ];
   }
 
@@ -1357,6 +1400,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     List<Mercado> mercados,
     List<Categoria> ordemCategorias,
     Lista atual,
+    bool mostrarPrecos,
   ) {
     final widgets = <Widget>[];
     var primeiro = true;
@@ -1383,7 +1427,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
       primeiro = false;
       for (final it in grupo) {
         widgets.add(_itemRow(
-            it, produtosPorId[it.produtoId], mercadosPorId, mercados, atual));
+            it, produtosPorId[it.produtoId], mercadosPorId, mercados, atual, mostrarPrecos));
       }
     }
     return widgets;
@@ -1434,13 +1478,14 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     Map<String, Mercado> mercadosPorId,
     List<Mercado> mercados,
     Lista atual,
+    bool mostrarPrecos,
   ) {
     final dedicado = p?.dedicado ?? it.mercadoId != null;
     final menor =
         p?.precosOrdenados.isNotEmpty == true ? p!.precosOrdenados.first : null;
     final mercadoEfId = it.mercadoId ?? p?.mercadoFixo ?? menor?.key;
     final cor = mercadoEfId != null ? mercadosPorId[mercadoEfId]?.cor : null;
-    final velho = menor?.value.desatualizado ?? false;
+    final velho = mostrarPrecos && (menor?.value.desatualizado ?? false);
 
     return Dismissible(
       key: ValueKey(it.id),
@@ -1539,7 +1584,7 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
               // Slot de preço: mostra o preço (item comparado) ou o nome do
               // mercado (item de um mercado só). Tocar oculta e deixa um "$"
               // estreito no lugar. "+" e bolinha colados.
-              _slotPreco(it, _precoRevelado(it, p, mercadosPorId), dedicado),
+              _slotPreco(it, _precoRevelado(it, p, mercadosPorId, mostrarPrecos), dedicado || !mostrarPrecos),
               const SizedBox(width: 3),
               // bolinha do mercado — slot fixo p/ alinhar mesmo quando não há cor
               SizedBox(
@@ -1559,16 +1604,24 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
   }
 
   /// O que o slot de preço mostra: o menor preço (item comparado) ou o nome do
-  /// mercado (item de um mercado só). Null = nada cadastrado ainda.
+  /// mercado (item de um mercado só). Com "Mostrar preços" desligado, o item
+  /// comparado mostra o nome do mercado mais barato (igual ao dedicado).
+  /// Null = nada cadastrado ainda.
   String? _precoRevelado(
     ItemLista it,
     Produto? p,
     Map<String, Mercado> mercadosPorId,
+    bool mostrarPrecos,
   ) {
     final dedicado = p?.dedicado ?? it.mercadoId != null;
     if (dedicado) {
       final id = it.mercadoId ?? p?.mercadoFixo;
       return id == null ? null : mercadosPorId[id]?.nome;
+    }
+    if (!mostrarPrecos) {
+      final ord = p?.precosOrdenados;
+      if (ord == null || ord.isEmpty) return null;
+      return mercadosPorId[ord.first.key]?.nome;
     }
     final ord = p?.precosOrdenados;
     return (ord == null || ord.isEmpty) ? null : reais(ord.first.value.valor);
@@ -1645,11 +1698,12 @@ class _ListasScreenState extends ConsumerState<ListasScreen> {
     List<ItemLista> itens,
     Map<String, Produto> produtosPorId,
     Map<String, Mercado> mercadosPorId,
+    bool mostrarPrecos,
   ) {
     if (itens.isEmpty) return const SizedBox.shrink();
     final ids = [
       for (final it in itens)
-        if (_precoRevelado(it, produtosPorId[it.produtoId], mercadosPorId) !=
+        if (_precoRevelado(it, produtosPorId[it.produtoId], mercadosPorId, mostrarPrecos) !=
             null)
           it.id,
     ];
