@@ -9,7 +9,7 @@ esquecer. Evita re-discutir do zero e serve de fila pós-lançamento.
   `[ADIADO]` (decidido não fazer agora, com o porquê) · `[FEITO]` (vira linha no diário do `APRENDIZADOS.md` e sai daqui).
 - Ao **decidir** implementar algo, mover o detalhe pro fluxo normal (código +
   `APRENDIZADOS.md`) e marcar `[FEITO]` aqui.
-- Detalhe do "porquê" mora aqui; o `INICIO.md` só aponta pra este arquivo.
+- Detalhe do "porquê" mora aqui; o `AGENTS.md` só aponta pra este arquivo.
 
 ---
 

@@ -1,3 +1,7 @@
+> 📦 **ARQUIVADO em 2026-12-02.** Versão antiga do `INICIO.md` (estado de 2026-09-29), fundida no
+> [`AGENTS.md`](../AGENTS.md) na padronização. Só consulta histórica: partes dele estão **velhas**
+> ("Fase 1 atual", abas "placeholders", release "testável v0.1.2-teste3", APK debug de 149 MB). O que vale hoje está no `AGENTS.md`.
+
 # Lista App — INÍCIO (ler primeiro em toda tarefa)
 
 App **Flutter** de lista de compras de supermercado. Simples, rápido, design escuro

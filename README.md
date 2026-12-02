@@ -30,14 +30,15 @@ Histórico completo do que mudou → [**ATUALIZACOES.md**](ATUALIZACOES.md).
 
 | Arquivo | Pra quê |
 |---|---|
-| [**INICIO.md**](INICIO.md) | Ponto de partida: estado atual, fluxo de trabalho, técnico. *(ler 1º)* |
+| [**AGENTS.md**](AGENTS.md) | **Comece por aqui** — único arquivo de entrada: regras, fluxo de release, estado atual (§7), referência do app. |
+| [**CLAUDE.md**](CLAUDE.md) · [**PROTOCOLO_VPS.md**](PROTOCOLO_VPS.md) | Resumo carregado sozinho pelo Claude Code · como rodar verificação na VPS fraca. |
 | [**ATUALIZACOES.md**](ATUALIZACOES.md) | Changelog do usuário — o que mudou e o que re-testar (1 linha + data). |
 | [**IDEIAS.md**](IDEIAS.md) | Planos futuros (fila pós-lançamento). |
 | [**APRENDIZADOS.md**](APRENDIZADOS.md) | Diário técnico + gotchas (build, login, assinatura). |
 | [**LANCAMENTO.md**](LANCAMENTO.md) | Pacote da Play Store (ficha, textos, screenshots). |
 
 Pastas: `app/` (código Flutter) · `design/` (logos-fonte) · `store/` (ícone/screenshots da loja) ·
-`scripts/` (automação) · `.github/` (CI que builda na nuvem).
+`scripts/` (automação) · `docs/` (histórico) · `.github/` (CI que builda na nuvem).
 
 ---
 
@@ -54,4 +55,4 @@ Pastas: `app/` (código Flutter) · `design/` (logos-fonte) · `store/` (ícone/
    é o que faz o link acima apontar sempre pro mais novo.
 4. Anoto 1 linha em `ATUALIZACOES.md` e atualizo a versão aqui no README.
 
-> Detalhe do fluxo e regras (o que NÃO fazer) → [INICIO.md](INICIO.md#fluxo-de-mudança-harness).
+> Detalhe do fluxo e regras (o que NÃO fazer) → [AGENTS.md](AGENTS.md) §4. Skill do projeto: `.claude/skills/publicar-lista/`.

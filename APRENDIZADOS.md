@@ -14,6 +14,18 @@ qualquer sessão futura (ou pessoa) entender o caminho.
 
 ## Diário
 
+### 2026-12-02 — Padronização de AGENTS/CLAUDE/PROTOCOLO_VPS/skill (sem versão nova)
+- **Pedido:** padronizar pelo molde do Primeiras Palavras (`/root/PROMPT_PADRAO_PROJETOS.md`), mantendo "sempre fechar o ciclo, sem perguntar".
+- **Feito:** `AGENTS.md` em §0–§8; `INICIO.md` **fundido** (fluxo → §4, estado → §7, o app → §8) e arquivado em `docs/INICIO_ate_2026-12-02.md`
+  (partes velhas: "Fase 1 atual", abas "placeholders", release "testável v0.1.2-teste3", APK debug de 149 MB — não migradas); `CLAUDE.md`,
+  `PROTOCOLO_VPS.md`, skill `publicar-lista` (no repo; `/root/.claude/skills/` = atalho); `app/test/versao_doc_test.dart` (README "Versão atual (A)" = `pubspec`).
+- **Divergência resolvida:** o `AGENTS.md` antigo mandava entregar o link `ci-latest`; o fluxo real (INICIO + README + memória) é `release.sh` + link fixo
+  `lista-app.apk`. Vale o fixo; `ci-latest` é só o build intermediário.
+- **Achados (não resolvidos):** o commit `0c0a81d` (19/11, "modo Mostrar preços") está no `ci-latest` sem versão/Release (`pubspec` ainda 1.0.1+2);
+  o CI não roda analyze/test; `PLANO_IMPORTAR_PRECOS.md` (abortado) e uma seção de `IDEIAS.md` ficaram sem commit desde setembro.
+- **Gotcha:** push em `app/**` dispara o CI e atualiza o `ci-latest` — por isso o teste novo ficou num commit local, sem push, até a próxima versão.
+- **Validação:** `analyze lib/ test/` = sem problemas; `flutter test -j 1` = 3 verdes (1 antigo + 2 novos); links dos docs conferidos.
+
 ### 2026-08-12 — 4 temas selecionáveis (v0.39) + "$" estreito de verdade
 - **"$" estreito de verdade:** o `IconButton` reserva a **área de toque padrão (~40px)** mesmo com
   `minWidth` pequeno — por isso antes só a fonte encolhia, não a largura. Troquei por
