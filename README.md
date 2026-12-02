@@ -20,7 +20,7 @@ histórico de pedidos e login Google. Feito em Flutter, dados na nuvem (Firebase
 > "Not Found", é só abrir a **página de releases** e clicar no APK do topo:
 > https://github.com/viniciostristao1/lista_app/releases/latest
 
-**Versão atual (A):** `v1.0.1` — *Publicação na Play Store: removidas as permissões de alarme exato (lembretes agora em modo inexato, com possível atraso de minutos). Base: Save List (nome + logo) + Nota rápida/recados com To-do por linha + abre já no mercado favorito ⭐ + PT/EN/ES + 4 temas.*
+**Versão atual (A):** `v1.1.0` — *Nova opção **Mostrar preços** na tela da lista (ligada por padrão; desligada, o preço dá lugar ao mercado mais barato) e configurações sem as frases de apoio. Antes (v1.0.1): Publicação na Play Store: removidas as permissões de alarme exato (lembretes agora em modo inexato, com possível atraso de minutos). Base: Save List (nome + logo) + Nota rápida/recados com To-do por linha + abre já no mercado favorito ⭐ + PT/EN/ES + 4 temas.*
 **Fallback testado (B):** `v0.13.0-teste16`.
 Histórico completo do que mudou → [**ATUALIZACOES.md**](ATUALIZACOES.md).
 
