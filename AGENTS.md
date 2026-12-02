@@ -102,9 +102,7 @@ cd /root/lista_app/app
 ## 7. Estado atual (atualizar a cada versão — item do §5)
 _Só fatos conferidos._
 - **Data:** 2026-12-02.
-- **Versão publicada:** v1.0.1 (`pubspec` 1.0.1+2 = README "Versão atual (A)" = Release *latest*, conferido). Fallback B = `v0.13.0-teste16`.
-- **Commit sem versão:** `0c0a81d` (19/11/2026, "modo Mostrar preços + config sem frases de apoio") é **posterior** à v1.0.1: está no `ci-latest`, mas **não tem
-  versão nem Release** e o `pubspec` segue em 1.0.1+2. Decidir com o usuário se vira v1.1.0 (cortar com a skill `publicar-lista`).
+- **Versão publicada:** v1.1.0 (`pubspec` 1.1.0+3 = README "Versão atual (A)" = Release *latest*, conferido). Fallback B = `v0.13.0-teste16`. A v1.1.0 inclui o antigo commit sem versão `0c0a81d` (modo "Mostrar preços" + configurações sem frases de apoio) e o guarda `versao_doc_test`. Nenhum commit local pendente.
 - **Testes:** 3 (`widget_test.dart` + 2 do `versao_doc_test.dart`), `analyze lib/ test/` = "No issues found!" (2026-12-02). O CI não roda testes.
 - **Fase:** **Play Store — envio em andamento (teste fechado)** em 2026-09-29, último registro; **não conferi** o estado atual no Console. Teste fechado: ≥12
   testadores por 14 dias seguidos (regra de conta nova) → só então libera "Solicitar acesso à produção"; roteiro em `LANCAMENTO.md`.

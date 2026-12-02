@@ -14,6 +14,10 @@ qualquer sessão futura (ou pessoa) entender o caminho.
 
 ## Diário
 
+### 2026-12-02 — v1.1.0: modo "Mostrar preços" publicado
+
+- O commit `0c0a81d` (19/11, "modo Mostrar preços + config sem frases de apoio") estava no `ci-latest` **sem versão nem Release** (pubspec seguia 1.0.1+2). Versionado como **v1.1.0+3** (minor: recurso visível) e cortado com `scripts/release.sh`. Preferência `mostrarPrecos` (padrão ligado) em `MostrarPrecosNotifier` (`services/prefs.dart`); desligada, `listas_screen.dart` troca o slot de preço pelo mercado mais barato e esconde o aviso de preço velho e a faixa de economia. Sobe junto o guarda `test/versao_doc_test.dart` (README "Versão atual (A)" = pubspec). Lição: **commit em `app/**` sem bump vira "melhoria esquecida"** — o push já recompilou o `ci-latest`, mas o link do usuário não mudou.
+
 ### 2026-12-02 — Padronização de AGENTS/CLAUDE/PROTOCOLO_VPS/skill (sem versão nova)
 - **Pedido:** padronizar pelo molde do Primeiras Palavras (`/root/PROMPT_PADRAO_PROJETOS.md`), mantendo "sempre fechar o ciclo, sem perguntar".
 - **Feito:** `AGENTS.md` em §0–§8; `INICIO.md` **fundido** (fluxo → §4, estado → §7, o app → §8) e arquivado em `docs/INICIO_ate_2026-12-02.md`
