@@ -31,8 +31,8 @@ Fonte da verdade: `AGENTS.md` §1, §3 e §4, `PROTOCOLO_VPS.md` e `scripts/rele
 ```bash
 gh release view vX.Y.Z --repo viniciostristao1/lista_app --json tagName,assets --jq '.tagName, [.assets[].name]'
 ```
-Os 4 assets (`lista-app-<num>-arm64.apk`, `lista-app-<num>.aab`, `lista-app.apk`, `lista-app.aab`). O link fixo exige login no GitHub (repo privado):
-não dá para testá-lo com `curl` anônimo (404 não é bug). `git status -sb` sincronizado; nada de `flutter`/`dart` rodando.
+Os 4 assets (`lista-app-<num>-arm64.apk`, `lista-app-<num>.aab`, `lista-app.apk`, `lista-app.aab`). O repositório é **público** (conferido em 2026-12-02): testar o link fixo com `curl -sIL -o /dev/null -w '%{http_code}'` → 200 (se um dia
+voltar a ser privado, o `curl` anônimo dá 404 e não é bug). `git status -sb` sincronizado; nada de `flutter`/`dart` rodando.
 
 ## Entrega
 Mensagem ao usuário: versão, o link **FIXO** `https://github.com/viniciostristao1/lista_app/releases/latest/download/lista-app.apk` (nunca "versão X";

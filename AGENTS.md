@@ -36,7 +36,7 @@ corrigida na hora; a fonte fica no repo e `/root/.claude/skills/` aponta para el
 - **VPS fraca:** sem sub-agentes; `analyze`/`test` um de cada vez conforme o [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md); **Android só na
   nuvem (CI)** — nunca `flutter build apk`/`appbundle` aqui.
 - **Sem segredo no git:** `google-services.json`, `firebase_options.dart`, `key.properties`, `*.jks` são gitignorados (o CI os
-  restaura de *secrets*). Repo **PRIVADO** (só o repo `lista-privacidade`, da política, é público de propósito). Mesmo assim, sem
+  restaura de *secrets*). Repo **PÚBLICO** (conferido em 2026-12-02 com `gh repo view`; os docs antigos diziam privado) e o `git ls-files` não tem nenhum desses arquivos. Sem
   dados pessoais em texto novo.
 - **Versão `B` (fallback testado, `v0.13.0-teste16`) nunca é sobrescrita**; o link fixo é sempre o da última (`A`).
 - **Não subir o `playstore-pacote-1` antigo.**
@@ -80,7 +80,7 @@ cd /root/lista_app/app
   **Não escrever a linha do changelog antes de cortar a release.**
 - **Entrega ao usuário = link FIXO** (o APK de nome fixo da última release):
   `https://github.com/viniciostristao1/lista_app/releases/latest/download/lista-app.apk` (AAB p/ Play: `…/latest/download/lista-app.aab`).
-  ⚠️ Repo **privado** → o download só funciona **logado no GitHub** (curl anônimo dá 404; não é bug); plano B: `…/releases/latest`.
+  Repo **público** (conferido em 2026-12-02) → o link abre sem login (HTTP 200 por `curl`); plano B: `…/releases/latest`.
   O link `ci-latest` (`…/releases/download/ci-latest/app-arm64-v8a-release.apk`) é só o build intermediário do CI — **não** é o link do usuário.
   Informar também o commit e o link do run do Actions.
 - **Cota de artefato do Actions NÃO se usa** (estourou 500 MB): tudo vai por release (assets não contam cota).
